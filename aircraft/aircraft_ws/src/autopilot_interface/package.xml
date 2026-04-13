@@ -3,7 +3,7 @@
 <package format="3">
   <name>autopilot_interface</name>
   <version>0.1.0</version>
-  <description>PX4 and ArduPilot ROS2 control interface</description>
+  <description>PX4 ROS2 control interface (uXRCE-DDS, PX4 v1.15)</description>
   <maintainer email="jacopo.pan@gmail.com">JacopoPan</maintainer>
   <license>MIT License</license>
 
@@ -21,11 +21,7 @@
   <depend>geometry_msgs</depend>
   <depend>autopilot_interface_msgs</depend>
   <depend>px4_msgs</depend>
-  <depend>mavros_msgs</depend>
-  <depend>nav_msgs</depend>
-  <depend>sensor_msgs</depend>
   <depend>geographiclib</depend>
-  <depend>geographic_msgs</depend>
   <depend>std_msgs</depend>
 
   <export>

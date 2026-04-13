@@ -3,7 +3,7 @@
 <package format="3">
   <name>offboard_control</name>
   <version>0.1.0</version>
-  <description>PX4 and ArduPilot ROS2 offboard control</description>
+  <description>PX4 ROS2 offboard control (OFFBOARD mode, OffboardControlMode heartbeat)</description>
   <maintainer email="jacopo.pan@gmail.com">JacopoPan</maintainer>
   <license>MIT License</license>
 
@@ -21,11 +21,8 @@
   <depend>geometry_msgs</depend>
   <depend>autopilot_interface_msgs</depend>
   <depend>px4_msgs</depend>
-  <depend>mavros_msgs</depend>
   <depend>nav_msgs</depend>
-  <depend>sensor_msgs</depend>
   <depend>geographiclib</depend>
-  <depend>geographic_msgs</depend>
   <depend>std_msgs</depend>
   <depend>ground_system_msgs</depend>
   <depend>vision_msgs</depend>
