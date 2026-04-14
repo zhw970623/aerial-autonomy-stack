@@ -71,7 +71,7 @@ PX4Interface::PX4Interface() : Node("px4_interface"),
         "fmu/out/vehicle_odometry", qos_profile_sub, // 100Hz
         std::bind(&PX4Interface::odometry_callback, this, std::placeholders::_1), subscriber_options);
     vehicle_status_sub_ = this->create_subscription<VehicleStatus>(
-        "fmu/out/vehicle_status_v1", qos_profile_sub, // 2Hz
+        "fmu/out/vehicle_status", qos_profile_sub, // 2Hz -- PX4 v1.15 (not _v1)
         std::bind(&PX4Interface::status_callback, this, std::placeholders::_1), subscriber_options);
     airspeed_validated_sub_ = this->create_subscription<AirspeedValidated>(
         "fmu/out/airspeed_validated", qos_profile_sub, // 10Hz
