@@ -1,0 +1,28 @@
+# navsat_transform.yaml — robot_localization navsat_transform_node.
+#
+# Phase-2 role: convert /gps/fix (sensor_msgs/NavSatFix, from gps_bridge) +
+# /imu/px4 (sensor_msgs/Imu, from imu_bridge) + /odometry/global (nav_msgs/Odometry,
+# from ekf_global — wired via launch remap) into /odometry/gps that ekf_global
+# consumes as its odom0 source.
+#
+# Datum: anchors on the first GPS fix received (wait_for_datum=false).
+# T-02-03 mitigation: Datum anchors on first fix. Downstream gps_bridge may
+# gate on fix_type>=6 (RTK-fixed) to avoid RTK-float anchor drift (D-05).
+#
+# tf tree contract (Pitfall #5): broadcast_cartesian_transform=false — ekf_global
+# owns the map→odom transform; this node must NOT publish tf.
+
+navsat_transform:
+  ros__parameters:
+    frequency: 30.0
+    delay: 3.0                              # wait 3s before publishing first transform (upstream default)
+    magnetic_declination_radians: 0.0       # D-05 default; override per-site via launch arg (RESEARCH Pitfall #6, Open Q #6)
+    yaw_offset: 0.0                         # 0 if IMU heading is 0 when facing east (REP-103)
+    zero_altitude: false
+    broadcast_cartesian_transform: false    # Pitfall #5 — ekf_global owns map→odom
+    broadcast_utm_transform: false
+    broadcast_utm_transform_as_parent_frame: false
+    publish_filtered_gps: true              # /gps/filtered for verification diagnostics
+    use_odometry_yaw: false                 # Phase-2 uses IMU yaw
+    wait_for_datum: false                   # auto-datum on first fix (D-05). gps_bridge may gate fix_type>=6 to avoid RTK-float anchor drift (T-02-03).
+    # datum: [lat, lon, 0.0]                # alternative: hard-code RTK base station
