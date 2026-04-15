@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>gps_bridge</name>
+  <version>0.1.0</version>
+  <description>
+    Bridge PX4 SensorGps (/fmu/out/vehicle_gps_position) to sensor_msgs/NavSatFix
+    on /gps/fix plus a std_msgs/UInt8 fix_type sidecar on /gps/rtk_status for
+    downstream RTK-fixed gating by robot_localization and D-06 static accuracy
+    analysis. Plan 02-02, Phase 02 primary-positioning.
+  </description>
+  <maintainer email="dev@tianshu.local">TianShu UAV Team</maintainer>
+  <license>MIT License</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>px4_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+
+  <test_depend>ament_cmake_gtest</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
