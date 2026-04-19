@@ -13,8 +13,6 @@ import time
 import yaml
 
 from action_msgs.msg import GoalStatus
-from sensor_msgs.msg import NavSatFix
-from mavros_msgs.msg import VfrHud
 from vision_msgs.msg import Detection2DArray
 from px4_msgs.msg import VehicleGlobalPosition, AirspeedValidated
 
@@ -89,13 +87,6 @@ class MissionNode(Node):
         self.create_subscription( # 10Hz
             AirspeedValidated, '/fmu/out/airspeed_validated', self.airspeed_validated_callback,
             self.qos_profile, callback_group=self.subscriber_callback_group)
-        # MAVROS subscribers
-        self.create_subscription( # 4Hz
-            NavSatFix, '/mavros/global_position/global', self.mavros_global_position_callback,
-            self.qos_profile, callback_group=self.subscriber_callback_group)
-        self.create_subscription( # 4Hz
-            VfrHud, '/mavros/vfr_hud', self.vfr_hud_callback,
-            self.qos_profile, callback_group=self.subscriber_callback_group)
         # Perception subscribers
         self.create_subscription( # 15Hz
             Detection2DArray, '/detections', self.yolo_detections_callback,
@@ -156,17 +147,6 @@ class MissionNode(Node):
     def airspeed_validated_callback(self, msg): # Mutally exclusive with vfr_hud_callback
         with self.data_lock:
             self.airspeed = msg.true_airspeed_m_s
-
-    def mavros_global_position_callback(self, msg):  # Mutally exclusive with px4_global_position_callback
-        with self.data_lock:
-            self.lat = msg.latitude
-            self.lon = msg.longitude
-
-    def vfr_hud_callback(self, msg): # Mutally exclusive with airspeed_validated_callback
-        with self.data_lock:
-            self.alt_msl = msg.altitude
-            self.heading = msg.heading
-            self.airspeed = msg.airspeed
 
     def yolo_detections_callback(self, msg):
         with self.data_lock:
@@ -388,13 +368,8 @@ class MissionNode(Node):
             self.send_goal(self._orbit_client, goal)
             
         elif action_type == 'offboard':
-            if (os.getenv('AUTOPILOT', '') == 'ardupilot') and (os.getenv('DRONE_TYPE', '') != 'quad'):
-                self.get_logger().warn("Offboard action is not supported by Ardupilot VTOL. Skip.")
-                self.mission_step += 1
-                return
-            default_setpoint_type = 2 if os.getenv('AUTOPILOT', '') == 'px4' else 3 # 2: PX4 trajectory reference, 3: ArduPilot velocity
             goal = Offboard.Goal()
-            goal.offboard_setpoint_type = int(params.get('offboard_setpoint_type', default_setpoint_type))
+            goal.offboard_setpoint_type = int(params.get('offboard_setpoint_type', 2))  # 2: PX4 trajectory reference
             goal.max_duration_sec = float(params.get('max_duration_sec', 10.0))
             self.send_goal(self._offboard_client, goal)
 
